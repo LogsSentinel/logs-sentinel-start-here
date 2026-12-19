@@ -46,7 +46,7 @@ Write these **before** the window, while you are calm:
 - [ ] Rollback was rehearsed in the lab, not just described.
 - [ ] The rollback only reverts what this change did: it checks that each object has not been changed by someone else since.
 - [ ] If there is no exact rollback, the approver signed knowing that, and the mitigation (pilot ring, staged rollout, maintenance window) is in the plan.
-- [ ] A VM snapshot of a domain controller is not a rollback for an AD change. The exact undo for an object is an authoritative restore from a system-state backup, which reverts the whole object, and the plan says so.
+- [ ] A VM snapshot of a domain controller is not a rollback for an AD change. An authoritative restore from a system-state backup returns an object to its state at backup time, so it also discards legitimate changes made between the backup and your change. Treat it as recovery, not an exact undo, and list those intervening changes before you offer it.
 
 ## 5. Evidence: prove what happened
 

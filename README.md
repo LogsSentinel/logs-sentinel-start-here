@@ -25,7 +25,7 @@ Every script and procedure states how far it has been tested. Nothing is called 
 
 ## Example: why a CSV is not a rollback for `pwdLastSet`
 
-AD only accepts `0` (must change password at next logon) or `-1` (set to the current time) when you write `pwdLastSet`. Any other value is set by the system, so an old timestamp saved in a file cannot be written back. Source: [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/adsi/user-must-change-password-at-next-logon).
+AD only accepts `0` (must change password at next logon) or `-1` (clears that requirement) when you write `pwdLastSet`. Read it back on the same DC to confirm it moved. Any other value is set by the system, so an old timestamp saved in a file cannot be written back. Source: [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/adsi/user-must-change-password-at-next-logon).
 
 ## Rules for everything published here
 
