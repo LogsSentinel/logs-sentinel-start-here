@@ -36,4 +36,4 @@ AD only accepts `0` (must change password at next logon) or `-1` (set to the cur
 ## Follow
 
 - X: [@logssentinel](https://x.com/logssentinel)
-- Free AD change review checklist: coming soon
+- [Free AD change review checklist](free-ad-change-review-checklist.md)
