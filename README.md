@@ -1,28 +1,39 @@
-# LogsSentinel — AI Agents in Production (SecOps)
+# LogsSentinel — Safe AD Changes & PowerShell 5.1
 
-Practical guardrails for deploying **AI agents in real production environments** (for builders, SecOps, and SREs).
+I turn Active Directory findings into change plans: scope, prechecks, stop conditions, rollback limits and audit evidence. Everything here targets **Windows PowerShell 5.1** and is written for Windows admins and MSP technicians.
 
-## What you’ll find here
+## What you'll find here
 
-* **Agent guardrails**: least privilege, approvals, audit logs, safe defaults
-* **Operational security checklists**: verification loops, evals, CI gates
-* **Production mindset**: observability, rollback playbooks, incident readiness
+| Series | What it covers |
+|---|---|
+| **Finding → Safe Change** | Taking one AD finding (stale accounts, password expiry, privileged groups) to an approved change with evidence |
+| **PowerShell 5.1 Traps** | Single-object results, empty results, StrictMode, WhatIf vs real permissions |
+| **AI vs Real Admin Work** | Reproducible tests of AI assistants on AD tasks, failures included |
 
-## Quick start: minimum controls for “agents that act”
+## How I label what was tested
 
-1. **Scope tool access** (least privilege, resource-level)
-2. **Human-in-the-loop approvals** for destructive actions
-3. **Tamper-evident audit trails** + retention
-4. **Independent verification** (tests/evals) before execution
-5. **Rollback playbooks** documented (reversible changes)
+Every script and procedure states how far it has been tested. Nothing is called "production-ready" without evidence.
 
-## Notes
+| Label | Meaning |
+|---|---|
+| `Source reviewed` | Checked against official documentation |
+| `Static analysis` | Parsed and linted for Windows PowerShell 5.1 |
+| `Mock tested` | Behaviour tested with simulated AD objects |
+| `Lab tested` | Run against a real lab domain controller |
+| `Not tested` | Behaviour still pending |
+| `No exact rollback` | The change cannot be fully undone by the procedure; the limit is written down |
 
-* No sensitive customer data, no PHI, no internal identifiers.
-* Educational content focused on secure operations.
+## Example: why a CSV is not a rollback for `pwdLastSet`
 
-## Links
+AD only accepts `0` (must change password at next logon) or `-1` (set to the current time) when you write `pwdLastSet`. Any other value is set by the system, so an old timestamp saved in a file cannot be written back. Source: [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/adsi/user-must-change-password-at-next-logon).
 
-* X: [https://x.com/logssentinel](https://x.com/logssentinel)
-* GitHub: [https://github.com/LogsSentinel](https://github.com/LogsSentinel)
+## Rules for everything published here
 
+- Fictional data only. No real hostnames, domains, IPs, customers or employers.
+- Each procedure lists what it changes and what can and cannot be undone.
+- Corrections are published openly.
+
+## Follow
+
+- X: [@logssentinel](https://x.com/logssentinel)
+- Free AD change review checklist: coming soon
