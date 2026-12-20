@@ -2,6 +2,8 @@
 
 I turn Active Directory findings into change plans: scope, prechecks, stop conditions, rollback limits and audit evidence. Everything here targets **Windows PowerShell 5.1** and is written for Windows admins and MSP technicians.
 
+**Free:** [AD Change Review Checklist — 36 checks before you run a fix from a scanner, an audit, an AI or a script](free-ad-change-review-checklist.md)
+
 ## What you'll find here
 
 | Series | What it covers |
